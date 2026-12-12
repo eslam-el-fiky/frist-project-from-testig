@@ -1,0 +1,39 @@
+{
+  "name": "frist-project-from-testig",
+  "version": "1.0.0",
+  "description": "REST API for user accounts and posts with JWT authentication, image uploads, and MongoDB.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "mocha --timeout 5000 --require ./test/setup.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eslam-el-fiky/frist-project-from-testig.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
+    "sinon": "^22.1.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.12"
+  }
+}
