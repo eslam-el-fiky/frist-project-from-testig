@@ -14,7 +14,9 @@ const app = express();
 const MONGODB_URI = process.env.MONGODB_URI;
 const JWT_SECRET = process.env.JWT_SECRET;
 const PORT = Number(process.env.PORT || 8080);
-const imageDirectory = path.join(__dirname, 'images');
+const imageDirectory = process.env.VERCEL
+  ? '/tmp/frist-images'
+  : path.join(__dirname, 'images');
 
 if (!MONGODB_URI) {
   console.error('Missing MONGODB_URI environment variable.');
