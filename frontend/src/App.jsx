@@ -257,6 +257,9 @@ function App() {
               <input required type="password" minLength="5" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={authFields.password} onChange={event => setAuthFields({ ...authFields, password: event.target.value })} placeholder="At least 5 characters" />
             </label>
             <button className="primary-button wide" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Create my account'} <span>↗</span></button>
+            {mode === 'login' && (
+              <p className="demo-credentials">Demo: create an account from the Sign up tab, then sign in with it.</p>
+            )}
           </form>
         </section>
       ) : (
