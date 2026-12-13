@@ -84,13 +84,15 @@ app.use((error, req, res, next) => {
 });
 
 async function startServer() {
-  try {
-    await mongoose.connect(MONGODB_URI);
-    app.listen(PORT, () => console.log(`API server listening on port ${PORT}.`));
-  } catch (error) {
-    console.error('Could not connect to MongoDB:', error.message);
-    process.exitCode = 1;
-  }
+  await mongoose.connect(MONGODB_URI);
+  app.listen(PORT, () => console.log(`API server listening on port ${PORT}.`));
 }
 
-startServer();
+if (require.main === module) {
+  startServer().catch(error => {
+    console.error('Could not connect to MongoDB:', error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = app;
